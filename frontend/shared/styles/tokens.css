@@ -33,18 +33,18 @@
      NOTE: the variable names --c-blue / --c-orange are historical (first
      version of the design was blue + orange). They now hold LOGOS purple and
      LOGOS green; the names are kept so no other file had to change. */
-  --c-blue: #83308C;    /* principal: LOGOS purple */
+  --c-blue: #812D8D;    /* principal: LOGOS purple */
   --c-night: #1E0F23;   /* header, footer, text on green: very dark plum */
-  --c-orange: #7CC045;  /* actions only: LOGOS green */
+  --c-orange: #7CC040;  /* actions only: LOGOS green */
   --c-paper: #F8FAFC;   /* light background */
   --c-ink: #1E293B;     /* text */
   --c-slate: #64748B;   /* secondary text */
 
   /* Derived from the palette */
   --c-white: #FFFFFF;
-  --c-orange-deep: #6BAE36; /* orange button hover (still 5:1 with night text) */
-  --c-blue-deep: #5E2166;   /* blue hover, call-to-action panel at night */
-  --c-blue-light: #D49BDD;  /* the same hue lightened for dark surfaces (6.5:1 on night) */
+  --c-orange-deep: #6CAB34; /* orange button hover (still 5:1 with night text) */
+  --c-blue-deep: #5D1F66;   /* blue hover, call-to-action panel at night */
+  --c-blue-light: #D596DE;  /* the same hue lightened for dark surfaces (6.5:1 on night) */
   --c-night-deep: #14091A;  /* header and footer in the dark theme */
 
   /* Type */
@@ -82,16 +82,16 @@
   --line-strong: #CBD5E1;
   --blue: var(--c-blue);
   --on-blue: var(--c-white);
-  --blue-soft: rgba(131, 48, 140, .08);
-  --blue-mark: rgba(131, 48, 140, .16);
-  --blue-ring: rgba(131, 48, 140, .2);
+  --blue-soft: rgba(129, 45, 141, .08);
+  --blue-mark: rgba(129, 45, 141, .16);
+  --blue-ring: rgba(129, 45, 141, .2);
   --danger: #B91C1C;
   --focus: var(--c-blue);
   --chrome: var(--c-night);
   --panel: var(--c-blue);
   --shadow-sm: 0 1px 2px rgba(30, 15, 35, .05);
   --shadow-md: 0 1px 2px rgba(30, 15, 35, .05), 0 18px 34px -20px rgba(30, 15, 35, .28);
-  --shadow-lg: 0 1px 3px rgba(30, 15, 35, .06), 0 30px 60px -30px rgba(131, 48, 140, .42);
+  --shadow-lg: 0 1px 3px rgba(30, 15, 35, .06), 0 30px 60px -30px rgba(129, 45, 141, .42);
   --sun-d: none;
   --moon-d: inline-block;
   /* Examples: the stage floor and the phone in front of each browser */
@@ -115,9 +115,9 @@
   --line-strong: rgba(148, 163, 184, .36);
   --blue: var(--c-blue-light);
   --on-blue: var(--c-night);
-  --blue-soft: rgba(212, 155, 221, .13);
-  --blue-mark: rgba(212, 155, 221, .26);
-  --blue-ring: rgba(212, 155, 221, .3);
+  --blue-soft: rgba(213, 150, 222, .13);
+  --blue-mark: rgba(213, 150, 222, .26);
+  --blue-ring: rgba(213, 150, 222, .3);
   --danger: #FCA5A5;
   --focus: var(--c-blue-light);
   --chrome: var(--c-night-deep);
@@ -147,9 +147,9 @@
     --line-strong: rgba(148, 163, 184, .36);
     --blue: var(--c-blue-light);
     --on-blue: var(--c-night);
-    --blue-soft: rgba(212, 155, 221, .13);
-    --blue-mark: rgba(212, 155, 221, .26);
-    --blue-ring: rgba(212, 155, 221, .3);
+    --blue-soft: rgba(213, 150, 222, .13);
+    --blue-mark: rgba(213, 150, 222, .26);
+    --blue-ring: rgba(213, 150, 222, .3);
     --danger: #FCA5A5;
     --focus: var(--c-blue-light);
     --chrome: var(--c-night-deep);
@@ -174,7 +174,7 @@
   --line: rgba(148, 163, 184, .2);
   --line-strong: rgba(226, 232, 240, .5);
   --blue: var(--c-blue-light);
-  --focus: #E3BEE9;
+  --focus: #E4BEE9;
   background-color: var(--chrome);
   color: var(--text);
 }

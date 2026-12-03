@@ -20,10 +20,10 @@
 /* Wax prints, in the site's blues */
 .print {
   display: block;
-  background-color: #83308C;
+  background-color: #812D8D;
 }
 
 .print--rings {
   background:
-    radial-gradient(circle, #F8FAFC 0 17%, #1E0F23 18% 30%, #D49BDD 31% 42%, #83308C 43%) 0 0 / 2.1em 2.1em;
+    radial-gradient(circle, #F8FAFC 0 17%, #1E0F23 18% 30%, #D596DE 31% 42%, #812D8D 43%) 0 0 / 2.1em 2.1em;
 }

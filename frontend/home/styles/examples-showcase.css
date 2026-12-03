@@ -87,7 +87,7 @@
   width: .62em;
   height: .9em;
   border-radius: 50%;
-  background: linear-gradient(105deg, #D49BDD 0 44%, var(--s-bg) 45% 55%, #D49BDD 56%);
+  background: linear-gradient(105deg, #D596DE 0 44%, var(--s-bg) 45% 55%, #D596DE 56%);
   transform: rotate(28deg);
 }
 
@@ -96,7 +96,7 @@
   height: .34em;
   margin-left: .1em;
   border-radius: 50%;
-  background-color: #83308C;
+  background-color: #812D8D;
   align-self: flex-end;
   margin-bottom: .28em;
 }
@@ -108,7 +108,7 @@
   position: relative;
   flex: 1;
   min-height: 0;
-  background: linear-gradient(180deg, #1E0F23 0%, #5E2166 165%);
+  background: linear-gradient(180deg, #1E0F23 0%, #5D1F66 165%);
 }
 
 .phone .coffee__hero {
@@ -170,7 +170,7 @@
   overflow: hidden;
   aspect-ratio: .84;
   border-radius: 50% 50% .7em .7em / 42% 42% .7em .7em;
-  background: linear-gradient(180deg, #D49BDD 0%, #F4E8F6 100%);
+  background: linear-gradient(180deg, #D596DE 0%, #F4E8F6 100%);
 }
 
 .salon__arch i {
@@ -185,8 +185,8 @@
 
 .salon__bun  { left: 39%; bottom: 71%; width: 22%; aspect-ratio: 1; }
 .salon__hair { left: 28%; bottom: 36%; width: 44%; aspect-ratio: 1; }
-.salon__neck { left: 43%; bottom: 20%; width: 14%; height: 16%; background-color: #5E2166; }
-.salon__face { left: 34.5%; bottom: 31%; width: 31%; aspect-ratio: .86; border-radius: 50%; background-color: #5E2166; }
+.salon__neck { left: 43%; bottom: 20%; width: 14%; height: 16%; background-color: #5D1F66; }
+.salon__face { left: 34.5%; bottom: 31%; width: 31%; aspect-ratio: .86; border-radius: 50%; background-color: #5D1F66; }
 
 .salon__body {
   left: 10%;
@@ -194,7 +194,7 @@
   width: 80%;
   height: 24%;
   border-radius: 50% 50% 0 0 / 80% 80% 0 0;
-  background-color: #83308C;
+  background-color: #812D8D;
 }
 
 .salon__open {
@@ -218,7 +218,7 @@
   width: .6em;
   height: .6em;
   border-radius: 50%;
-  background-color: #83308C;
+  background-color: #812D8D;
   box-shadow: 0 0 0 .25em rgba(131, 48, 140, .18);
 }
 
@@ -281,7 +281,7 @@
   grid-row: span 2;
   height: 2em;
   border-radius: .5em;
-  background: linear-gradient(180deg, #D49BDD, #F4E8F6);
+  background: linear-gradient(180deg, #D596DE, #F4E8F6);
 }
 
 .book__days,
@@ -312,7 +312,7 @@
 }
 
 .book__days .is-on {
-  background-color: #83308C;
+  background-color: #812D8D;
   box-shadow: none;
   color: #F4E8F6;
 }
@@ -397,7 +397,7 @@
   min-width: 1.6em;
   height: 1.6em;
   border-radius: 999px;
-  background-color: #83308C;
+  background-color: #812D8D;
   color: #FFFFFF;
   font-size: .58em;
   font-weight: 700;
@@ -420,7 +420,7 @@
 }
 
 .shop__head span + span {
-  color: #83308C;
+  color: #812D8D;
   font-size: .62em;
   font-weight: 600;
 }
@@ -494,7 +494,7 @@
 }
 
 .shop__price {
-  color: #83308C;
+  color: #812D8D;
   font-size: .9em;
   font-weight: 700;
 }
@@ -513,7 +513,7 @@
 }
 
 .shop__swatches .print:first-child {
-  box-shadow: 0 0 0 .14em #FFFFFF, 0 0 0 .26em #83308C;
+  box-shadow: 0 0 0 .14em #FFFFFF, 0 0 0 .26em #812D8D;
 }
 
 .shop__detail .site__btn {
@@ -533,10 +533,10 @@
    here. */
 .print--zigzag {
   background:
-    linear-gradient(135deg, #83308C 25%, transparent 25%) -.6em 0 / 1.2em 1.2em,
-    linear-gradient(225deg, #83308C 25%, transparent 25%) -.6em 0 / 1.2em 1.2em,
-    linear-gradient(315deg, #83308C 25%, transparent 25%) 0 0 / 1.2em 1.2em,
-    linear-gradient(45deg, #83308C 25%, transparent 25%) 0 0 / 1.2em 1.2em,
+    linear-gradient(135deg, #812D8D 25%, transparent 25%) -.6em 0 / 1.2em 1.2em,
+    linear-gradient(225deg, #812D8D 25%, transparent 25%) -.6em 0 / 1.2em 1.2em,
+    linear-gradient(315deg, #812D8D 25%, transparent 25%) 0 0 / 1.2em 1.2em,
+    linear-gradient(45deg, #812D8D 25%, transparent 25%) 0 0 / 1.2em 1.2em,
     #F4E8F6;
 }
 
@@ -548,8 +548,8 @@
 .print--dots {
   background:
     radial-gradient(circle, #F4E8F6 0 .16em, transparent .18em) 0 0 / .9em .9em,
-    radial-gradient(circle, #D49BDD 0 .24em, transparent .26em) .45em .45em / .9em .9em,
-    #5E2166;
+    radial-gradient(circle, #D596DE 0 .24em, transparent .26em) .45em .45em / .9em .9em,
+    #5D1F66;
 }
 
 /* ----- Caption ----- */

@@ -99,11 +99,11 @@
 }
 
 .board .lockup__mark {
-  color: #83308C;
+  color: #812D8D;
 }
 
 .board .lockup__sub {
-  color: #D49BDD;
+  color: #D596DE;
 }
 
 /* The receipt: one colour, torn edge at the bottom */
@@ -196,7 +196,7 @@
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
-  color: #83308C;
+  color: #812D8D;
   box-shadow: 0 0 0 3px var(--surface);
 }
 
