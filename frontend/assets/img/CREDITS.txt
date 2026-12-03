@@ -102,6 +102,28 @@ about.html/home.html.
   actually a photo/logo of Adster Global. Its portfolio card was left
   exactly as it was before this change (text only).
 
+packages/ — home.html's 3 yearly-plan pricing cards (Startup/SME/Online
+Shop, $500/$1,000/$1,500/yr), each card's small tier icon. Source: the real
+site's own assets/images/price-2/logosafrica_web_services_i1/i2/i3.png,
+matched to Startup/SME/Online Shop by their exact prices. Copied unresized
+(already tiny, 50x48/50x48/60x48, 3.3-4.3KB each).
+  startup.png      Startup package icon (i1, an airplane)
+  sme.png          SME package icon (i2, an airplane with a flag)
+  online-shop.png  Online Shop package icon (i3, a rocket)
+
+website-design/ — website-design.html's interactive hero specimen's 2
+"stock photo" slots (desktop browser view + phone view; both previously
+drew the shared #art-elgon decorative illustration as a placeholder, now
+untouched and still used by home.html's coffee showcase).
+  hero-photo.jpg  Cropped to this slot's ~2.5:1 mockup aspect and resized
+                  to 600x240 (12KB) from the real site's own slider photo
+                  assets/images/slider/logosafrica_professional_websites_
+                  services.jpg (a parent and child looking at a laptop
+                  screen). Picked over the real site's other slider photo
+                  (shift_your_business_online.jpg, a server-room photo)
+                  because that one reads more like hosting.html's subject
+                  than a generic "your future website" hero image.
+
 brand/ — the site-wide header/footer logo.
   logos-wordmark-light.svg  The real site's own "inverted" (white) LOGOS
                              wordmark, copied byte-for-byte from the real

@@ -1,13 +1,21 @@
 /* three-logo-styles.css (logo-design) — the "Three styles, three
-   businesses" section: the card grid (.logos, .logo-card and children),
-   the emblem variant (raw inline SVG, no extra class needed beyond sizing
-   it inside .logo-card__art) and the wordmark variant (.wordmark,
-   .wordmark__name, .wordmark__sub). The third card (symbol and name) reuses
-   .lockup from page-hero-specimen.css, with two extra rules here
-   (.logo-card__art .lockup / .lockup__mark / .lockup__sub) that only apply
-   inside this grid.
+   businesses" section: the card grid (.logos, .logo-card and children).
    Confirmed unique to logo-design.html (no other of the 8 original pages
-   references .logos, .logo-card, .emblem or .wordmark). */
+   references .logos or .logo-card).
+
+   2026-12-03 — the 3 cards now each show a real client logo <img> (see
+   three-logo-styles.html's own header comment) instead of hand-drawn
+   specimens, per the internship supervisor's request to use images from
+   the live site. Removed as dead code: the .emblem sizing rule (was for
+   the old inline-SVG badge), .wordmark/.wordmark__name/.wordmark__sub (was
+   for the old drawn wordmark) and the 3 .logo-card__art .lockup* overrides
+   (was for the old Nakato Prints lockup reuse) -- all were only ever used
+   by the markup just replaced. Added .logo-card__art img in their place: a
+   generic, style-agnostic sizing rule for any one logo shown on the card's
+   white "paper" background. The base .lockup/.lockup__mark/.lockup__sub
+   classes themselves are untouched and still live in logo-design/styles/
+   page-hero-specimen.css, still used by this page's own hero specimen
+   above (Nakato Prints on a shop sign/receipt/profile picture). */
 
 /* ----- Logos: three sample logos ----- */
 
@@ -53,9 +61,10 @@
   color: #F8FAFC;
 }
 
-.logo-card__art .emblem {
-  width: 54%;
-  height: auto;
+.logo-card__art img {
+  width: 70%;
+  max-height: 60%;
+  object-fit: contain;
 }
 
 .logo-card__cap {
@@ -87,49 +96,3 @@
   text-wrap: pretty;
 }
 
-/* Wordmark: the name alone, with one blue mark of its own */
-.wordmark {
-  display: grid;
-  justify-items: center;
-  gap: 1.1em;
-  font-size: 4.2cqi;
-}
-
-.wordmark__name {
-  display: inline-flex;
-  align-items: flex-end;
-  font-family: var(--font-display);
-  font-size: 4.6em;
-  font-weight: 800;
-  line-height: .9;
-  letter-spacing: -.05em;
-}
-
-.wordmark__name i {
-  width: .2em;
-  height: .2em;
-  margin: 0 0 .1em .06em;
-  border-radius: 50%;
-  background-color: #812D8D;
-}
-
-.wordmark__sub {
-  color: #475569;
-  font-size: 1em;
-  font-weight: 700;
-  letter-spacing: .36em;
-  text-transform: uppercase;
-}
-
-.logo-card__art .lockup {
-  --mark-2: #FFFFFF;
-  font-size: 9cqi;
-}
-
-.logo-card__art .lockup__mark {
-  color: #812D8D;
-}
-
-.logo-card__art .lockup__sub {
-  color: #475569;
-}

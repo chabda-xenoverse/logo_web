@@ -4,6 +4,20 @@
   Needs: shared/styles/packages.css. The currency toggle's behaviour is
   shared/scripts/pricing-currency.js; the dollar amounts are written by that
   same script from each [data-usd] attribute below.
+
+  2026-12-03 — added each card's real package-tier icon (the small badge the
+  real site shows next to each tier's name), per the internship supervisor's
+  request to use images from the live site. Icons fetched from the real
+  site's own assets/images/price-2/ (logosafrica_web_services_i1/i2/i3.png,
+  matched to Startup/SME/Online Shop by their exact $500/$1,000/$1,500
+  prices), copied unmodified (already tiny, 3-4KB each, no resize needed)
+  to frontend/assets/img/packages/{startup,sme,online-shop}.png. Each is a
+  decorative <img> inside .plan__head, alt="" since .plan__name already
+  names the tier for screen readers. New .plan__icon rule added to
+  shared/styles/packages.css (see that file's own header for details). Do
+  NOT confuse these with the unrelated same-named "Startup"/"SME" one-time
+  design-fee rows in website-design.html/logo-design.html's .pricelist
+  sections — different product, left untouched.
 -->
     <!-- ============ Packages ============ -->
     <section class="section section--alt packages" id="packages" aria-labelledby="packages-title">
@@ -34,6 +48,7 @@
           <li class="plans__item" data-reveal style="--d:0">
             <article class="plan" aria-labelledby="plan-startup">
               <div class="plan__head">
+                <img class="plan__icon" src="assets/img/packages/startup.png" width="50" height="48" alt="" loading="lazy">
                 <h3 class="plan__name" id="plan-startup">Startup</h3>
                 <p class="plan__for">A first website for a new business.</p>
               </div>
@@ -61,6 +76,7 @@
             <article class="plan plan--popular" aria-labelledby="plan-sme plan-sme-badge">
               <p class="badge plan__badge" id="plan-sme-badge">Popular</p>
               <div class="plan__head">
+                <img class="plan__icon" src="assets/img/packages/sme.png" width="50" height="48" alt="" loading="lazy">
                 <h3 class="plan__name" id="plan-sme">SME</h3>
                 <p class="plan__for">For an established business that wants to be found online.</p>
               </div>
@@ -87,6 +103,7 @@
           <li class="plans__item" data-reveal style="--d:2">
             <article class="plan" aria-labelledby="plan-shop">
               <div class="plan__head">
+                <img class="plan__icon" src="assets/img/packages/online-shop.png" width="60" height="48" alt="" loading="lazy">
                 <h3 class="plan__name" id="plan-shop">Online Shop</h3>
                 <p class="plan__for">Sell your products online and take payments.</p>
               </div>

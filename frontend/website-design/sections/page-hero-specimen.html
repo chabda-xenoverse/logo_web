@@ -19,6 +19,20 @@
   tilt/parallax behaviour and shared/scripts/business-name-domain.js to fill
   [data-name]/[data-slug]/[data-tld] with whatever the visitor types in the
   name field (or carries over from another page).
+
+  2026-12-03 — replaced the 2 .yours__photo placeholders (desktop browser
+  view and phone view) with a real photo, per the internship supervisor's
+  request to use images from the live site: both previously drew the shared
+  #art-elgon illustration (decorative hills), which is NOT touched here and
+  is still used as-is by home/sections/product-examples-showcase.html.
+  New photo: frontend/assets/img/website-design/hero-photo.jpg (600x240,
+  12KB), cropped and resized from the real site's own slider photo
+  logosafrica_professional_websites_services.jpg (person on a laptop) —
+  chosen over the site's other slider photo (a server-room photo, which
+  reads more like hosting.html's subject than a generic "your website"
+  hero image). The interactive bits (.namer input, [data-name]/[data-slug]/
+  [data-tld], data-tilt) are unchanged. figcaption tweaked to mention the
+  photo is real, since the drawing is no longer the whole picture.
 -->
     <!-- ============ Hero ============ -->
     <section class="hero page-hero" id="top" aria-labelledby="hero-title">
@@ -62,7 +76,7 @@
                         <i class="site__line" style="--w:64%"></i>
                         <span class="site__actions"><span class="site__btn">Call us</span><span class="site__btn site__btn--ghost">Find us</span></span>
                       </div>
-                      <div class="yours__photo"><svg viewBox="0 0 400 160" preserveAspectRatio="xMaxYMax slice"><use href="#art-elgon"/></svg></div>
+                      <div class="yours__photo"><img src="assets/img/website-design/hero-photo.jpg" alt="" loading="lazy"></div>
                     </div>
                     <div class="site__cols">
                       <span class="site__card"><i class="site__line" style="--w:62%"></i><i class="site__line site__line--soft"></i><i class="site__line site__line--soft" style="--w:78%"></i></span>
@@ -79,7 +93,7 @@
                         <span class="site__logo"><i class="site__mark"></i><span data-name>Your business</span></span>
                         <i class="site__burger"></i>
                       </div>
-                      <div class="yours__photo"><svg viewBox="0 0 400 160" preserveAspectRatio="xMaxYMax slice"><use href="#art-elgon"/></svg></div>
+                      <div class="yours__photo"><img src="assets/img/website-design/hero-photo.jpg" alt="" loading="lazy"></div>
                       <div class="yours__copy">
                         <span class="yours__title" data-name>Your business</span>
                         <i class="site__line" style="--w:80%"></i>
@@ -93,7 +107,7 @@
                 </div>
               </div>
             </div>
-            <figcaption class="sr-only">Drawing of your future website on a computer and a phone, with your business name and your own address.</figcaption>
+            <figcaption class="sr-only">Drawing of your future website on a computer and a phone, with your business name, your own address and a sample photo.</figcaption>
           </figure>
           <div class="namer">
             <label class="namer__label" for="namer-input">See it with your business name</label>

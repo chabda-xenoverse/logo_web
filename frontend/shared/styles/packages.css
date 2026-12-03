@@ -16,7 +16,14 @@
      .service--info card in its services section) -- confirmed by reading
      digital-marketing.html; no new CSS needed for either, exactly as this
      file's own ".checklist: the same ticked list ... outside a plan card"
-     note above anticipates. */
+     note above anticipates.
+
+   2026-12-03 — added .plan__icon: sizes the small 80x80-ish real
+   package-tier icon now shown in home/sections/pricing-packages.html's 3
+   .plan__head cards (Startup/SME/Online Shop), per the internship
+   supervisor's request to use images from the real live site. Scoped to
+   .plan__head only -- does NOT affect digital-marketing.html's standalone
+   reuse of .plan/.plan__head above, which has no icon and is unaffected. */
 
 .packages__top {
   display: grid;
@@ -177,6 +184,14 @@
 .plan__head {
   display: grid;
   gap: .4rem;
+}
+
+/* The real site's own small package-tier icon (Startup/SME/Online Shop),
+   shown above the plan name. Decorative (alt="" in the markup, .plan__name
+   already names the tier for screen readers). */
+.plan__icon {
+  width: 2.5rem;
+  height: auto;
 }
 
 .plan__name {

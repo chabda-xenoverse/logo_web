@@ -18,10 +18,12 @@ least one other page reuses it verbatim; see `shared/README.md` and
   same kind of consolidation `home/styles/examples-showcase.css` does for
   home's own rules.
 - **`three-logo-styles.css`** — the "Three styles, three businesses" card
-  grid (`.logos`, `.logo-card*`, the inline `.emblem` sizing, `.wordmark*`,
-  and the 3 `.logo-card__art .lockup*` overrides for the third card).
-  Confirmed unique (no other of the 8 original pages references `.logos`,
-  `.logo-card`, `.emblem` or `.wordmark`).
+  grid (`.logos`, `.logo-card*`). Confirmed unique (no other of the 8
+  original pages references `.logos` or `.logo-card`). 2026-12-03: the 3
+  cards now each show a real client logo `<img>` instead of hand-drawn
+  specimens (see the file's own header comment) — the old `.emblem`,
+  `.wordmark*` and 3 `.logo-card__art .lockup*` override rules were removed
+  as dead code and replaced with one generic `.logo-card__art img` rule.
 - **`delivered-files.css`** — the "Every file you will be asked for" list
   (`.files`, `.file*`). Confirmed unique (no other of the 8 original pages
   references `.files`, `.file__icon`, `.file__name` or `.file__use`).

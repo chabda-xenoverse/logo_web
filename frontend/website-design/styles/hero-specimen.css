@@ -15,9 +15,17 @@
    examples-showcase.css: coffee cooperative, beauty salon, fabric shop),
    this is the ONE specimen that stands in for the visitor's own business:
    its logo mark (.site__mark) is a plain generic square, not a drawn
-   company logo, and its photo re-uses the same Mount Elgon artwork
-   (#art-elgon, already in shared/head/icon-sprite.html) as home's coffee
-   example -- a deliberate placeholder, not a mistake. */
+   company logo. Its photo previously re-used the same Mount Elgon artwork
+   (#art-elgon, still in shared/head/icon-sprite.html, still used as-is by
+   home's coffee example) as a deliberate placeholder.
+
+   2026-12-03 — .yours__photo now holds a real <img> (the real site's own
+   photo, see page-hero-specimen.html's header) instead of the #art-elgon
+   <svg>, per the internship supervisor's request to use images from the
+   live site. .yours__photo svg's rule is kept (harmless/unused here now,
+   but #art-elgon is still valid shared markup elsewhere) and a sibling img
+   rule added with the same fill-the-box sizing, plus object-fit so a photo
+   (unlike the stretchable vector art) crops cleanly instead of distorting. */
 
 /* ----- Specimen: your website, drawn like the examples on the home page ----- */
 
@@ -68,11 +76,16 @@
   background: linear-gradient(180deg, #1E0F23 0%, #5D1F66 165%);
 }
 
-.yours__photo svg {
+.yours__photo svg,
+.yours__photo img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.yours__photo img {
+  object-fit: cover;
 }
 
 .phone .yours__photo {

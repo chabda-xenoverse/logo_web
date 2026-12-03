@@ -9,7 +9,7 @@ order they appear in `logo-design/page.manifest.json`'s `"sections"` list
 | File | Section | Needs (beyond the base shared styles/scripts every page loads) |
 |---|---|---|
 | `page-hero-specimen.html` | Headline + lead + buttons, next to the Nakato Prints shop-sign/receipt/profile specimen | `shared/styles/hero.css`, `inner-hero-text.css`, `page-hero.css`, `specimen-shell.css`, `print-pattern.css`; `logo-design/styles/page-hero-specimen.css`; `shared/scripts/business-name-domain.js` (fills `data-mail-topic` links) |
-| `three-logo-styles.html` | 3 logo-style cards: emblem, wordmark, symbol-and-name | `logo-design/styles/three-logo-styles.css` |
+| `three-logo-styles.html` | 3 logo-style cards: emblem, wordmark, symbol-and-name (2026-12-03: each now shows a real client logo image, not a hand-drawn specimen — see the file's own header comment) | `logo-design/styles/three-logo-styles.css` |
 | `delivered-files.html` | 7-row list of delivered files | `logo-design/styles/delivered-files.css`; `shared/scripts/business-name-domain.js` fills `data-slug` |
 | `design-process-steps.html` | 4-day design process timeline | `shared/styles/week.css` (`.days--4` modifier) |
 | `logo-packages-pricing.html` | Currency toggle + 3-row price list + Bronze/Silver/Gold footnote | `shared/styles/packages.css`, `price-list.css`, `utilities.css` (`.section-foot`) |
