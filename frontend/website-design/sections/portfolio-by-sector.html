@@ -14,6 +14,22 @@
   all use it too). Needs shared/scripts/constants-and-helpers.js (for $/$$)
   and website-design/scripts/sector-filter.js for the filter behaviour
   itself (data-filter buttons, data-sector cards, the aria-live status text).
+
+  2026-12-03: 23 of the 24 cards gained the real client's logo/photo
+  (.sitecard__heading wrapping a new .sitecard__logo thumbnail + the
+  existing .sitecard__name), per the internship supervisor's written
+  request to "use images that are on the live website". Images fetched from
+  the real site (home.html/about.html) and copied into
+  frontend/assets/img/clients/ — see that folder and
+  frontend/assets/img/CREDITS.txt for provenance. Filter logic (data-filter,
+  data-sector, aria-live status, sector-filter.js) untouched — only an
+  image was added inside each existing <a class="sitecard">.
+  Adster Global (data-sector="construction") is the one card left
+  text-only: on the real site itself, this client's image <div> is wrapped
+  in an HTML comment in home.html's own markup (the real site's own author
+  disabled it, reusing an unrelated generic "work12.jpg" stock image that
+  was never actually a photo/logo of Adster Global) — so there is no
+  genuine real image for this client to use here either.
 -->
     <!-- ============ Our work (real sites, by sector) ============ -->
     <section class="section section--flush-top" id="work" aria-labelledby="work-title">
@@ -42,7 +58,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">acpcultd<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">ACPCU Ltd</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/acpcu-ltd.png" alt="ACPCU Ltd" loading="lazy"></span><span class="sitecard__name">ACPCU Ltd</span></span>
                   <span class="sitecard__sector">Agribusiness</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -54,7 +70,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">rwandarocoffee<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">Rwandaro Coffee</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/rwandaro-coffee.jpg" alt="Rwandaro Coffee" loading="lazy"></span><span class="sitecard__name">Rwandaro Coffee</span></span>
                   <span class="sitecard__sector">Agribusiness</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -66,7 +82,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">banyankolecoffee<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">Banyankole Coffee</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/banyankole-coffee.jpg" alt="Banyankole Coffee" loading="lazy"></span><span class="sitecard__name">Banyankole Coffee</span></span>
                   <span class="sitecard__sector">Agribusiness</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -78,7 +94,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">kamrocapital<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">Kamro Capital</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/kamro-capital.jpg" alt="Kamro Capital" loading="lazy"></span><span class="sitecard__name">Kamro Capital</span></span>
                   <span class="sitecard__sector">Finance</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -90,7 +106,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">fdf<span class="blue-tld">.co.ug</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">FDF</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/focal-development-finance.png" alt="FDF" loading="lazy"></span><span class="sitecard__name">FDF</span></span>
                   <span class="sitecard__sector">Finance</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -102,7 +118,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">kwefaako<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">KDI</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/kwefaako-development-initiative.png" alt="KDI" loading="lazy"></span><span class="sitecard__name">KDI</span></span>
                   <span class="sitecard__sector">Finance</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -114,7 +130,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">inspirationsspa<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">Inspirations Spa</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/inspirations-spa.png" alt="Inspirations Spa" loading="lazy"></span><span class="sitecard__name">Inspirations Spa</span></span>
                   <span class="sitecard__sector">Leisure</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -126,7 +142,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">fusionecoresort<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">Fusion Eco Resort</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/fusion-eco-resort.jpg" alt="Fusion Eco Resort" loading="lazy"></span><span class="sitecard__name">Fusion Eco Resort</span></span>
                   <span class="sitecard__sector">Leisure</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -138,7 +154,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">aloysiusmigadde<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">Aloysius Migadde</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/aloysius-migadde.jpg" alt="Aloysius Migadde" loading="lazy"></span><span class="sitecard__name">Aloysius Migadde</span></span>
                   <span class="sitecard__sector">Leisure</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -150,7 +166,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">tgsalumni<span class="blue-tld">.org</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">TGSA</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/tgsa.jpg" alt="TGSA" loading="lazy"></span><span class="sitecard__name">TGSA</span></span>
                   <span class="sitecard__sector">Organisations</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -162,7 +178,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">uwocaso<span class="blue-tld">.org.ug</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">UWOCASO</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/uwocaso.jpg" alt="UWOCASO" loading="lazy"></span><span class="sitecard__name">UWOCASO</span></span>
                   <span class="sitecard__sector">Organisations</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -174,7 +190,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">e-cavi<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">ECAVI</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/ecavi.jpg" alt="ECAVI" loading="lazy"></span><span class="sitecard__name">ECAVI</span></span>
                   <span class="sitecard__sector">Organisations</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -186,7 +202,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">makmangroup<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">Makman Group</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/makman-group.jpg" alt="Makman Group" loading="lazy"></span><span class="sitecard__name">Makman Group</span></span>
                   <span class="sitecard__sector">Construction</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -210,7 +226,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">daacbuilders<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">DAAC Builders</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/daac-builders.jpg" alt="DAAC Builders" loading="lazy"></span><span class="sitecard__name">DAAC Builders</span></span>
                   <span class="sitecard__sector">Construction</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -222,7 +238,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">jonathankayemba<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">Jonathan Kayemba</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/jonathan-kayemba-site-logo.png" alt="Jonathan Kayemba" loading="lazy"></span><span class="sitecard__name">Jonathan Kayemba</span></span>
                   <span class="sitecard__sector">Professional</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -234,7 +250,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">phulaxsustainability<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">Phulax Sustainability</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/phulax-sustainability.jpg" alt="Phulax Sustainability" loading="lazy"></span><span class="sitecard__name">Phulax Sustainability</span></span>
                   <span class="sitecard__sector">Professional</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -246,7 +262,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">mmedrecruitment<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">M.Medrecruitment</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/m-medrecruitment.jpg" alt="M.Medrecruitment" loading="lazy"></span><span class="sitecard__name">M.Medrecruitment</span></span>
                   <span class="sitecard__sector">Professional</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -258,7 +274,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">teletracfleets<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">Teletrac Fleets</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/teletrac-fleets.png" alt="Teletrac Fleets" loading="lazy"></span><span class="sitecard__name">Teletrac Fleets</span></span>
                   <span class="sitecard__sector">Transport</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -270,7 +286,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">fstransporter<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">FS Transporter</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/fs-transporter.jpg" alt="FS Transporter" loading="lazy"></span><span class="sitecard__name">FS Transporter</span></span>
                   <span class="sitecard__sector">Transport</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -282,7 +298,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">lascentstore<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">La’Scent Store</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/lascent-store.png" alt="La’Scent Store" loading="lazy"></span><span class="sitecard__name">La’Scent Store</span></span>
                   <span class="sitecard__sector">E-shops</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -294,7 +310,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">organicsecrets<span class="blue-tld">.net</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">Organic Secrets</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/organic-secrets.jpg" alt="Organic Secrets" loading="lazy"></span><span class="sitecard__name">Organic Secrets</span></span>
                   <span class="sitecard__sector">E-shops</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -306,7 +322,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">havenwinesupplies<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">Haven Wine Supplies</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/haven-wine-supplies.jpg" alt="Haven Wine Supplies" loading="lazy"></span><span class="sitecard__name">Haven Wine Supplies</span></span>
                   <span class="sitecard__sector">E-shops</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>
@@ -318,7 +334,7 @@
               <span class="sitecard__bar"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="sitecard__url">dydensboss<span class="blue-tld">.com</span></span></span>
               <span class="sitecard__body">
                 <span>
-                  <span class="sitecard__name">Dydens Boss</span>
+                  <span class="sitecard__heading"><span class="sitecard__logo"><img src="assets/img/clients/dydens-boss.jpg" alt="Dydens Boss" loading="lazy"></span><span class="sitecard__name">Dydens Boss</span></span>
                   <span class="sitecard__sector">E-shops</span>
                 </span>
                 <span class="sitecard__go"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></span>

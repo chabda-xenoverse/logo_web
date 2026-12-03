@@ -55,6 +55,19 @@
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
 }
 
+/* .brand__logo — added 2026-12-03, replacing .brand__mark + .brand__name in
+   the markup (see shared/layout/header-nav.html's header comment): the real
+   LOGOS wordmark image, sized to the ~34px-tall logo this header's own
+   .brand padding was already written to fit ("44px tall target around the
+   34px logo", above) — width left auto so the image keeps its own aspect
+   ratio from its width/height attributes. .brand__mark is left defined,
+   just unused, for an easy revert. */
+.brand__logo {
+  display: block;
+  height: 2.125rem;
+  width: auto;
+}
+
 .site-nav {
   margin-left: auto;
 }

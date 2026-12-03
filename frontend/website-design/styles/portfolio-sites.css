@@ -87,6 +87,36 @@
   padding-inline: .35rem;
 }
 
+/* .sitecard__heading / .sitecard__logo — added 2026-12-03: wraps the
+   client's real logo/photo (fetched from the live site, see
+   portfolio-by-sector.html's own header comment and
+   frontend/assets/img/clients/) next to the existing .sitecard__name text.
+   23 of the 24 cards have one; Adster Global has no .sitecard__heading at
+   all (its .sitecard__name sits alone, exactly as before) — see that
+   card's note in portfolio-by-sector.html for why. */
+.sitecard__heading {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.sitecard__logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--bg);
+}
+
+.sitecard__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .sitecard__name {
   display: block;
   color: var(--heading);

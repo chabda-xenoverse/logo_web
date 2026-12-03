@@ -20,3 +20,103 @@ kampala-shop-360.webp, kampala-shop-720.webp
 Note: the Unsplash License does not include a model release. The shop photo shows an
 identifiable person: keep it as a picture of the city's trade, never present her as a
 client, a member of the team or as endorsing Logos.
+
+
+Images pulled from the company's own live website (2026-12-03)
+================================================================
+
+Logos Cloud Edge Limited's own internship supervisor reviewed this prototype
+and asked, in writing, to "use images that are on the live website"
+(https://www.logoswebsiteservices.com) — the real site this prototype is a
+redesign of. These are the company's own real photos/logos of its own real
+staff and real clients, fetched directly from that site and renamed from
+their original ugly filenames (spaces, mixed case, redundant
+"logosafrica_web_services_" prefixes) to clean kebab-case. No license
+beyond the company's own authorization applies; nothing here is third-party
+stock.
+
+team/ — about.html's team grid (5 people, matches the 5 real staff already
+named in about.html's team-grid.html before this change: Kayemba Jonathan/
+CEO, Naluyange Sharon, Patrick Ssekandi, Nakityo Juliet, Kenyonyozi
+Bernardine). Source: the real about.html's own <img> tags. Each photo was
+resized (max 480px on the long edge) and re-saved as JPEG (quality 82) —
+the originals were 700x750 PNG/JPEG, 70-340KB, far larger than needed for a
+~72x80px card avatar.
+  jonathan-kayemba.jpg       Kayemba Jonathan (CEO and Founder)
+  naluyange-sharon.jpg       Naluyange Sharon (Web Technologies Lead)
+  patrick-ssekandi.jpg       Patrick Ssekandi (IT Officer)
+  nakityo-juliet.jpg         Nakityo Juliet (Business Relationships Partner)
+  kenyonyozi-bernardine.jpg  Kenyonyozi Bernardine (Graphics Designer)
+
+clients/ — logos/photos for about.html's "Businesses that trust us" list
+and website-design.html's 24-card portfolio grid (many clients appear in
+both). Copied unresized (all already small, 9-90KB) from the real site's
+about.html/home.html.
+  acpcu-ltd.png                   ACPCU Ltd
+  cosmopolitan-weddings.png       Cosmopolitan Weddings
+  focal-development-finance.png  Focal Development Finance / "FDF" (fdf.co.ug)
+  karama-expeditions.png          Karama Expeditions
+  one-touch-sourcing.png          One Touch Sourcing
+  kwefaako-development-initiative.png  Kwefaako Development Initiative / "KDI"
+  haven-wine-supplies.jpg         Haven Wine Supplies
+  lascent-store.png               La'Scent Store
+  tiqvah-organics.png             TIQVAH Organics — the real site links two
+                                   different files for this client (about.html's
+                                   "...organics.png" vs home.html's
+                                   "...client_tiqvah_organics.png"); used the
+                                   about.html one, for consistency with every
+                                   other clients-marketplace logo (all from
+                                   about.html).
+  inspirations-spa.png            Inspirations Spa
+  fusion-eco-resort.jpg           Fusion Eco Resort
+  aloysius-migadde.jpg            Aloysius Migadde
+  uwocaso.jpg                     UWOCASO
+  ecavi.jpg                       ECAVI
+  makman-group.jpg                Makman Group
+  daac-builders.jpg               DAAC Builders
+  jonathan-kayemba-site-logo.png  Jonathan Kayemba (jonathankayemba.com) — a
+                                   CLIENT's personal/business site, a
+                                   different person from team member "Kayemba
+                                   Jonathan" above (reversed name order); used
+                                   the real site's logo file over its photo
+                                   variant, it reads better as a small
+                                   thumbnail.
+  phulax-sustainability.jpg       Phulax Sustainability
+  m-medrecruitment.jpg            M.Medrecruitment
+  teletrac-fleets.png             Teletrac Fleets — used the real site's logo
+                                   file over its photo variant.
+  fs-transporter.jpg              FS Transporter
+  dydens-boss.jpg                 Dydens Boss
+  rwandaro-coffee.jpg             Rwandaro Coffee
+  tgsa.jpg                        TGSA (tgsalumni.org)
+  organic-secrets.jpg             Organic Secrets (organicsecrets.net) — a
+                                   different company from TIQVAH Organics
+                                   above, despite the similar name.
+  kamro-capital.jpg               Kamro Capital
+  banyankole-coffee.jpg           Banyankole Coffee
+
+  NOT included: Adster Global (website-design.html portfolio card) has no
+  real image here. On the real site's own home.html, this client's image
+  <div> is wrapped in an HTML comment (disabled by the real site's own
+  author), assigning a generic "work12.jpg" stock image that was never
+  actually a photo/logo of Adster Global. Its portfolio card was left
+  exactly as it was before this change (text only).
+
+brand/ — the site-wide header/footer logo.
+  logos-wordmark-light.svg  The real site's own "inverted" (white) LOGOS
+                             wordmark, copied byte-for-byte from the real
+                             site's own
+                             assets/images/logosafrica_web_services-logo-footer.svg
+                             (used there on its own footer, a dark surface).
+                             Used here for both header-nav.html and
+                             footer.html's .brand — both are .on-dark
+                             surfaces, where the real site's main logo file
+                             (logos-logo-1.png, a flat raster with a WHITE
+                             background) would show as a white box; this
+                             white/transparent variant is the one the real
+                             site itself uses on a dark surface. This is a
+                             site-wide visual change (all 8 pages' shared
+                             header+footer) — see shared/layout/
+                             header-nav.html and shared/layout/footer.html's
+                             own header comments for the full reasoning and
+                             how to revert it.

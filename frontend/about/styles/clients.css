@@ -8,9 +8,13 @@
    with).
 
    - .clients: the wrapping list — a simple flex-wrap row of pill chips.
-   - .clients li: one client name, styled as a pill (border, radius, surface
+   - .clients li: one client, styled as a pill (border, radius, surface
      background) rather than a bullet point; purely decorative text, no
-     links. */
+     links.
+   - .clients__logo: added 2026-12-03 — each pill's real client logo (see
+     clients-marketplace.html's own header comment and
+     frontend/assets/img/clients/), a small square thumbnail in front of the
+     name text already in each <li>, instead of a plain text-only pill. */
 
 .clients {
   display: flex;
@@ -20,11 +24,24 @@
 }
 
 .clients li {
-  padding: .5rem .9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .4rem .9rem .4rem .4rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background-color: var(--surface);
   color: var(--heading);
   font-size: .9375rem;
   font-weight: 600;
+}
+
+.clients__logo {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  object-fit: contain;
+  background-color: var(--bg);
+  padding: .15rem;
 }

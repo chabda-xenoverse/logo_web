@@ -19,14 +19,24 @@
   The other Company links (to section anchors on other pages) are plain,
   static links: they are not "this page" entries, so they never get
   aria-current on any page.
+
+  2026-12-03 — same site-wide change as shared/layout/header-nav.html (see
+  that file's header comment for the full reasoning): the footer's own
+  .brand--lg/.brand__mark/.brand__name letter mark is replaced with the
+  same real, white/inverted LOGOS wordmark image
+  (frontend/assets/img/brand/logos-wordmark-light.svg). Old markup kept
+  commented out immediately below for an easy revert.
 -->
 <!-- ============ Footer ============ -->
 <footer class="site-footer on-dark">
   <div class="wrap site-footer__grid site-footer__grid--4">
     <div class="site-footer__brand">
       <a class="brand brand--lg" href="index.html">
+        <img class="brand__logo" src="assets/img/brand/logos-wordmark-light.svg" alt="Logos" width="117" height="42">
+        <!-- Old hand-styled letter mark, kept for an easy revert (see this file's header comment):
         <span class="brand__mark" aria-hidden="true">L</span>
         <span class="brand__name">Logos</span>
+        -->
         <span class="sr-only">, home page</span>
       </a>
       <p class="site-footer__mission">Digitizing businesses, touching lives and transforming communities.</p>

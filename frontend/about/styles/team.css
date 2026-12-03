@@ -13,7 +13,15 @@
      from the name above it.
    - .person__initials: the round avatar placeholder (two letters, no
      photo), coloured with the same blue/blue-soft pair used for other
-     accent chips across the site.
+     accent chips across the site. UNUSED as of 2026-12-03 (see
+     .person__photo below) but left defined, on purpose, so swapping
+     team-grid.html's <img> back for a <span class="person__initials">
+     is a one-file revert if the real photos are ever pulled.
+   - .person__photo: added 2026-12-03, replacing .person__initials in the
+     markup — each team member's real photo (see team-grid.html's own
+     header comment and frontend/assets/img/team/), shown the same size and
+     position the initials circle used to occupy, cropped to a square and
+     rounded the same way .person__initials was.
    - .person__name / .person__role: the heading and the muted role line
      under it, used only inside .person (team-grid.html, this page's only
      caller). */
@@ -52,6 +60,21 @@
   font-size: 1.0625rem;
   font-weight: 800;
   letter-spacing: .02em;
+}
+
+/* Real photo, same slot .person__initials used to fill: a square avatar,
+   slightly larger than the old circle so a face reads clearly, rounded to
+   match the card's own corner radius instead of a full circle (the source
+   photos are head-and-shoulders crops, not centred tightly enough for a
+   circle to always flatter them). */
+.person__photo {
+  display: block;
+  margin-bottom: .6rem;
+  width: 4.5rem;
+  height: 4.8rem;
+  border-radius: var(--radius);
+  object-fit: cover;
+  background-color: var(--blue-soft);
 }
 
 .person__name {

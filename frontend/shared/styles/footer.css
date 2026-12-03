@@ -54,6 +54,14 @@
   font-size: 1.4rem;
 }
 
+/* .brand--lg .brand__logo — added 2026-12-03, same change as shared/styles/
+   header.css's .brand__logo (see that rule's comment and shared/layout/
+   footer.html's header comment): the footer's brand mark is larger than the
+   header's, same ratio as the old .brand--lg .brand__mark bump above. */
+.brand--lg .brand__logo {
+  height: 2.6rem;
+}
+
 .site-footer__mission {
   max-width: 26ch;
   color: var(--heading);

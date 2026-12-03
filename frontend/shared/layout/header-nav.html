@@ -21,13 +21,36 @@
 
   Behaviour (scroll shadow, mobile menu, theme toggle) lives in
   shared/scripts/header-nav.js and shared/scripts/theme-toggle.js.
+
+  2026-12-03 — SITE-WIDE CHANGE, shared by all 8 pages: replaced the
+  .brand__mark/.brand__name hand-styled letter mark ("L" + "Logos" text)
+  with the real LOGOS wordmark image, per the internship supervisor's
+  written request to "use images that are on the live website"
+  (logoswebsiteservices.com). Used the "inverted" (white) variant of the
+  real logo — frontend/assets/img/brand/logos-wordmark-light.svg, copied
+  unmodified from the real site's own
+  assets/images/logosafrica_web_services-logo-footer.svg — because this
+  header is .on-dark (dark background, white heading text): the real site's
+  OWN main logo file (logos-logo-1.png) is a flat raster on a white
+  background and would show as a white box here; the real site itself only
+  ever uses that white/inverted variant on dark surfaces (its own footer).
+  This is a bigger, site-wide visual change than the per-section image
+  swaps elsewhere in this patch — flagged prominently in the task's final
+  report. EASY TO REVERT: the old .brand__mark/.brand__name markup is kept,
+  commented out, immediately below the new <img>, and shared/styles/
+  header.css's .brand__mark rule is untouched (just unused) — restoring the
+  old look is deleting one <img> line and un-commenting the old two lines,
+  here and in shared/layout/footer.html.
 -->
 <!-- ============ Header ============ -->
 <header class="site-header on-dark" data-header>
   <div class="wrap site-header__inner">
     <a class="brand" href="index.html">
+      <img class="brand__logo" src="assets/img/brand/logos-wordmark-light.svg" alt="Logos" width="94" height="34">
+      <!-- Old hand-styled letter mark, kept for an easy revert (see this file's header comment):
       <span class="brand__mark" aria-hidden="true">L</span>
       <span class="brand__name">Logos</span>
+      -->
       <span class="sr-only">, home page</span>
     </a>
 
