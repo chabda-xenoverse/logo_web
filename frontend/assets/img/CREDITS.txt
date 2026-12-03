@@ -124,6 +124,55 @@ untouched and still used by home.html's coffee showcase).
                   because that one reads more like hosting.html's subject
                   than a generic "your future website" hero image.
 
+examples/ — home.html's "What goes live under your name" showcase (3
+sample sites, one per package). The 3 original hand-drawn fictional
+mockups (coffee cooperative "Elgon Ridge", beauty salon "Joy's", fabric
+shop "Nakato Prints" — all CSS/SVG, zero photos) were replaced with real
+screenshots of 3 real client websites, per the project owner's explicit
+decision after reviewing the live screenshots: none is a perfect thematic
+match, but all are real, live businesses. These are full-page hero/header
+screenshots of each site's own live homepage, cropped and compressed for
+this slot — distinct from the smaller logo/photo files of the same 3
+clients already listed under clients/ above (those are for the
+client-marketplace lists on about.html/website-design.html, a different
+slot with different crops).
+  rwandaro-coffee.jpg      700x292, 66KB. Rwandaro Coffee Farmers
+                           Cooperative Ltd (rwandarocoffee.com) — a
+                           cooperative of smallholder farmers in Rubirizi
+                           District, southwestern Uganda. Hero: coffee
+                           cherries drying under raised beds, "Highest
+                           Quality Organic Coffee". Stands in for the
+                           showcase's coffee-cooperative (Startup package)
+                           card — a good thematic match.
+  fusion-eco-resort.jpg    700x292, 74KB. Fusion Eco Resort
+                           (fusionecoresort.com) — a resort/lodge in
+                           Kampala Munyonyo, Uganda (rooms, restaurant,
+                           bar, event gardens). Hero: the lodge's stone-
+                           and-thatch cabin exterior, "Explore Rooms"
+                           button. Stands in for the showcase's SME-
+                           package card, in place of the beauty salon the
+                           package originally illustrated: the closer
+                           thematic match (inspirationsspa.com) has an
+                           expired domain, so this is the closest
+                           available real substitute — the showcase's
+                           copy was rewritten to honestly describe it as a
+                           resort, not a salon.
+  dydens-boss.jpg          390x270, 7KB. Dydens Boss (dydensboss.com) — an
+                           online clothing/fashion store (women's/men's/
+                           kids' collections). Deliberately cropped to the
+                           clean top portion of the real page (header bar
+                           + "Women/Men/Kids" category banner), which
+                           avoids a newsletter popup covering the rest of
+                           the live page; the live site's footer also
+                           currently carries unrelated spam-injected links
+                           unconnected to this crop. Stands in for the
+                           showcase's Online-Shop-package card, in place
+                           of the fabric shop the package originally
+                           illustrated: the closer thematic matches
+                           (lascentstore.com: SSL error; organicsecrets.net:
+                           suspended hosting) are both dead, so this is the
+                           closest available real substitute.
+
 brand/ — the site-wide header/footer logo.
   logos-wordmark-light.svg  The real site's own "inverted" (white) LOGOS
                              wordmark, copied byte-for-byte from the real

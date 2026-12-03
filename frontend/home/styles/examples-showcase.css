@@ -1,17 +1,50 @@
 /* examples-showcase.css (home) — the "What goes live under your name"
    section: the showcase grid of 3 sample sites (.showcase, .cases,
-   .cases__item, .case), their desktop 3-way tilt angles, the colour
-   variants and hand-drawn content for each sample (coffee cooperative,
-   beauty salon, fabric shop), confirmed unique to home/index.html (no other
-   page references .showcase/.cases/.case__cap or .site--coffee/.site--shop).
+   .cases__item, .case), their desktop 3-way tilt angles, and the shared
+   caption styling (.case__cap and its children), confirmed unique to
+   home/index.html (no other page references .showcase/.cases/.case__cap).
 
    Needs, in this order: shared/styles/tilt-3d-stage.css (the .case__stage/
    .case__rig 3D engine) and shared/styles/specimen-shell.css (the .browser/
-   .phone/.site chrome) loaded BEFORE this file -- .site--coffee and
-   .site--shop override custom properties declared on the shared base .site
-   rule, and CSS requires the override to come later in the cascade to win
-   (both have equal specificity, one class each). shared/scripts/tilt-3d.js
-   drives the tilt/parallax behaviour. */
+   .phone chrome: .browser__view/.phone__screen, which this file's
+   .case__shot rule below sizes a real <img> into) loaded BEFORE this file.
+   shared/scripts/tilt-3d.js drives the tilt/parallax behaviour.
+
+   2026-12-03 — replaced all 3 hand-drawn fictional sample sites (coffee
+   cooperative "Elgon Ridge", beauty salon "Joy's", fabric shop "Nakato
+   Prints") with real screenshots of 3 real client websites (Rwandaro
+   Coffee, Fusion Eco Resort, Dydens Boss — see
+   home/sections/product-examples-showcase.html's header for the full
+   per-card reasoning), per the project owner's explicit decision after
+   reviewing the live screenshots. This removed this file's entire "drawn
+   site" half: the .site--coffee/.site--shop colour-variant overrides, the
+   coffee bean/salon pip logo marks (.site__bean/.site__pip), the coffee
+   hero+copy, the whole beauty-salon hero/price-board/booking-on-phone
+   block (.salon__*, .book__*), the whole fabric-shop nav/grid/detail block
+   (.shop__*) and its 3 home-only wax-print variants (.print--zigzag/
+   --diamonds/--dots — the shared base .print/.print--rings stay in
+   shared/styles/print-pattern.css, still used by logo-design.html; see
+   that file's own header). Verified by grepping the whole frontend/ tree
+   (excluding the generated frontend/public/) before deleting any of it:
+   none of those classes is referenced by any other page, and the generic
+   .site/.site__nav/.site__btn/.site__line/.site__cols/.site__card/etc.
+   vocabulary in shared/styles/specimen-shell.css is untouched and still
+   used as-is by website-design.html's "your business" hero specimen
+   (.site--yours) — this page's markup simply no longer uses any of it.
+   In its place: a single generic .case__shot rule (below), the same
+   position:relative-wrapper + absolute-inset-img + object-fit:cover
+   convention already used by website-design/styles/hero-specimen.css's
+   .yours__photo img rule from an earlier real-photo swap.
+
+   Also: the old coffee mockup's decorative hills illustration (#art-elgon,
+   in shared/head/icon-sprite.html) is no longer referenced by this page's
+   markup. It was already independently retired from website-design.html's
+   own hero specimen in an earlier pass, so, after this change, #art-elgon
+   has no known remaining use anywhere in frontend/ (excluding the
+   generated frontend/public/) -- left in place and NOT deleted here, since
+   shared icon-sprite symbols are additive-only by this codebase's own
+   convention (see shared/head/README.md); flagged for the project owner
+   to decide whether to remove it. */
 
 .showcase {
   --section-pad-top: 0px; /* same background as the services above, which already end with --space */
@@ -61,495 +94,41 @@
   .cases__item:nth-child(3) .case__rig { --rx: 5deg; --ry: -14deg; }
 }
 
-/* ----- The sample sites: fixed colours, whatever the theme -----
-   .site (base palette + layout) is in shared/styles/specimen-shell.css;
-   these two variants override its custom properties for this page only. ----- */
+/* ----- The sample sites: a real screenshot, sized to fill the box -----
+   One real <img> per card, reused for both the desktop .browser__view and
+   the phone .phone__screen (same file, two <img> tags -- see
+   home/sections/product-examples-showcase.html). Same convention as
+   website-design/styles/hero-specimen.css's .yours__photo img: a
+   position:relative wrapper clips to the box's own shape/radius/
+   aspect-ratio (set on .browser__view/.phone__screen by
+   shared/styles/specimen-shell.css, untouched here), and the <img> is
+   absolutely positioned to fill it with object-fit: cover, so a photo
+   whose aspect ratio doesn't match the box crops instead of stretching or
+   letterboxing.
 
-.site--coffee {
-  --s-bg: #1E0F23;
-  --s-ink: #F8FAFC;
-  --s-bar: rgba(226, 232, 240, .55);
-  --s-soft: rgba(148, 163, 184, .3);
-  --s-btn: #F8FAFC;
-  --s-btn-ink: #1E0F23;
-}
+   Aspect ratios checked against the 3 prepared screenshots (confirmed
+   frontend/assets/img/CREDITS.txt): the 2 landscape hero photos
+   (rwandaro-coffee.jpg, fusion-eco-resort.jpg, both 700x292, ~2.4:1) crop
+   at the sides in the 16:10 .browser__view and crop hard to a narrow
+   centred vertical strip in the 9:18.5 .phone__screen -- expected and
+   checked visually: both have their key subject (headline text / the
+   "Explore Rooms" button) centred, so a centre-centre crop still reads
+   fine small. dydens-boss.jpg (390x270, ~1.44:1, deliberately cropped to
+   the page's clean header + category banner, see CREDITS.txt) crops less
+   aggressively in both boxes for the same reason. No custom
+   object-position was needed; default (50% 50%) was enough. */
 
-.site--shop {
-  --s-bg: #FFFFFF;
-  --s-bar: #E2E8F0;
-  --s-btn: #1E0F23;
-}
-
-/* A coffee bean (Elgon Ridge logo) and a small accent pip (Joy salon logo) */
-
-/* A coffee bean: an oval with its centre cut */
-.site__bean {
-  width: .62em;
-  height: .9em;
-  border-radius: 50%;
-  background: linear-gradient(105deg, #D596DE 0 44%, var(--s-bg) 45% 55%, #D596DE 56%);
-  transform: rotate(28deg);
-}
-
-.site__pip {
-  width: .34em;
-  height: .34em;
-  margin-left: .1em;
-  border-radius: 50%;
-  background-color: #812D8D;
-  align-self: flex-end;
-  margin-bottom: .28em;
-}
-
-/* ----- Coffee cooperative / beauty salon / fabric shop content, and the shared caption ----- */
-
-/* Coffee cooperative: Mount Elgon at sunrise */
-.coffee__hero {
+.case__shot {
   position: relative;
-  flex: 1;
-  min-height: 0;
-  background: linear-gradient(180deg, #1E0F23 0%, #5D1F66 165%);
+  overflow: hidden;
 }
 
-.phone .coffee__hero {
-  flex: none;
-  height: 13.5em;
-}
-
-.coffee__hills {
+.case__shot img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.coffee__copy {
-  position: relative;
-  display: grid;
-  justify-items: start;
-  gap: .75em;
-  max-width: 18em;
-  padding: 1.3em 1.6em;
-}
-
-.phone .coffee__copy {
-  padding: 1.1em;
-}
-
-/* Beauty salon: a mirror arch with a portrait, a price board */
-/* The right fifth of the page sits behind the phone: the portrait stays clear of it */
-.salon__hero {
-  display: grid;
-  flex: 1;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .74fr);
-  align-items: end;
-  gap: 1.4em;
-  min-height: 0;
-  padding: .4em 19% 0 1.6em;
-}
-
-.salon__copy {
-  display: grid;
-  align-self: center;
-  justify-items: start;
-  gap: .7em;
-}
-
-.salon__copy .site__title {
-  font-size: 1.6em;
-}
-
-.salon__visual {
-  position: relative;
-}
-
-.salon__arch {
-  position: relative;
-  width: 86%;
-  margin-left: auto;
-  overflow: hidden;
-  aspect-ratio: .84;
-  border-radius: 50% 50% .7em .7em / 42% 42% .7em .7em;
-  background: linear-gradient(180deg, #D596DE 0%, #F4E8F6 100%);
-}
-
-.salon__arch i {
-  position: absolute;
-}
-
-.salon__bun,
-.salon__hair {
-  border-radius: 50%;
-  background-color: #1E0F23;
-}
-
-.salon__bun  { left: 39%; bottom: 71%; width: 22%; aspect-ratio: 1; }
-.salon__hair { left: 28%; bottom: 36%; width: 44%; aspect-ratio: 1; }
-.salon__neck { left: 43%; bottom: 20%; width: 14%; height: 16%; background-color: #5D1F66; }
-.salon__face { left: 34.5%; bottom: 31%; width: 31%; aspect-ratio: .86; border-radius: 50%; background-color: #5D1F66; }
-
-.salon__body {
-  left: 10%;
-  bottom: -2%;
-  width: 80%;
-  height: 24%;
-  border-radius: 50% 50% 0 0 / 80% 80% 0 0;
-  background-color: #812D8D;
-}
-
-.salon__open {
-  position: absolute;
-  bottom: 14%;
-  left: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: .45em;
-  padding: .5em .75em;
-  border-radius: .6em;
-  background-color: #FFFFFF;
-  box-shadow: 0 .5em 1.2em -.5em rgba(30, 15, 35, .45);
-  font-size: .6em;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.salon__open::before {
-  content: "";
-  width: .6em;
-  height: .6em;
-  border-radius: 50%;
-  background-color: #812D8D;
-  box-shadow: 0 0 0 .25em rgba(131, 48, 140, .18);
-}
-
-.salon__prices {
-  display: grid;
-  flex: none;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.6em;
-  padding: .95em 1.6em 1.15em;
-  border-top: 1px solid #E2E8F0;
-  background-color: #FFFFFF;
-}
-
-.salon__price {
-  display: flex;
-  align-items: baseline;
-  gap: .45em;
-  font-size: .68em;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-/* Dotted leader, as on a salon price board */
-.salon__price i {
-  flex: 1;
-  min-width: 1em;
-  border-bottom: .16em dotted #94A3B8;
-}
-
-/* Booking, on the phone */
-.book {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: .9em;
-  padding: .2em 1.1em 1.5em;
-}
-
-.book__title {
-  font-family: var(--font-display);
-  font-size: 1.3em;
-  font-weight: 800;
-  letter-spacing: -.02em;
-}
-
-.book__service {
-  display: grid;
-  grid-template-columns: 2em minmax(0, 1fr);
-  align-items: center;
-  column-gap: .6em;
-  row-gap: .4em;
-  padding: .6em;
-  border-radius: .7em;
-  background-color: #FFFFFF;
-  box-shadow: inset 0 0 0 .1em #E2E8F0;
-}
-
-.book__service::before {
-  content: "";
-  grid-row: span 2;
-  height: 2em;
-  border-radius: .5em;
-  background: linear-gradient(180deg, #D596DE, #F4E8F6);
-}
-
-.book__days,
-.book__times {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .45em;
-}
-
-.book__days span {
-  display: grid;
-  justify-items: center;
-  gap: .15em;
-  padding: .5em 0 .55em;
-  border-radius: .65em;
-  background-color: #FFFFFF;
-  box-shadow: inset 0 0 0 .1em #E2E8F0;
-  color: #64748B;
-  font-size: .62em;
-  font-weight: 600;
-}
-
-.book__days b {
-  color: #1E0F23;
-  font-family: var(--font-display);
-  font-size: 1.7em;
-  font-weight: 800;
-}
-
-.book__days .is-on {
-  background-color: #812D8D;
-  box-shadow: none;
-  color: #F4E8F6;
-}
-
-.book__days .is-on b {
-  color: #FFFFFF;
-}
-
-.book__times span {
-  padding: .55em 0;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 .1em #CBD5E1;
-  font-size: .62em;
-  font-weight: 600;
-  text-align: center;
-}
-
-.book__times .is-on {
-  background-color: #1E0F23;
-  box-shadow: none;
-  color: #FFFFFF;
-}
-
-.book .site__btn {
-  margin-top: auto;
-}
-
-/* Fabric shop: wax-print patterns stand in for product photos */
-.browser__view.site--shop .site__nav {
-  border-bottom: 1px solid #E2E8F0;
-}
-
-.shop__search {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: .5em;
-  max-width: 13em;
-  height: 1.75em;
-  margin-left: auto;
-  padding-inline: .65em;
-  border-radius: 999px;
-  background-color: #F8FAFC;
-  box-shadow: inset 0 0 0 .1em #E2E8F0;
-  color: #94A3B8;
-}
-
-.shop__search .icon {
-  width: .95em;
-  height: .95em;
-}
-
-.shop__search i {
-  width: 5em;
-  height: .34em;
-  border-radius: 1em;
-  background-color: #E2E8F0;
-}
-
-.shop__cart {
-  position: relative;
-  display: inline-flex;
-  flex: none;
-}
-
-.phone .shop__cart {
-  margin-left: auto;
-}
-
-.shop__cart .icon {
-  width: 1.35em;
-  height: 1.35em;
-  stroke-width: 1.9;
-}
-
-.shop__cart b {
-  position: absolute;
-  top: -.4em;
-  right: -.55em;
-  display: grid;
-  place-items: center;
-  min-width: 1.6em;
-  height: 1.6em;
-  border-radius: 999px;
-  background-color: #812D8D;
-  color: #FFFFFF;
-  font-size: .58em;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.shop__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1em;
-  padding: 1.1em 1.6em 0;
-}
-
-.shop__head span:first-child {
-  font-family: var(--font-display);
-  font-size: 1.1em;
-  font-weight: 800;
-  letter-spacing: -.02em;
-}
-
-.shop__head span + span {
-  color: #812D8D;
-  font-size: .62em;
-  font-weight: 600;
-}
-
-.shop__chips {
-  display: flex;
-  gap: .45em;
-  padding: .8em 1.6em 0;
-}
-
-.shop__chips span {
-  padding: .45em .85em;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 .1em #CBD5E1;
-  font-size: .6em;
-  font-weight: 600;
-}
-
-.shop__chips .is-on {
-  background-color: #1E0F23;
-  box-shadow: none;
-  color: #FFFFFF;
-}
-
-.shop__grid {
-  display: grid;
-  flex: 1;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-content: start;
-  gap: .9em;
-  min-height: 0;
-  padding: 1em 1.6em;
-}
-
-.shop__item {
-  display: grid;
-  align-content: start;
-  gap: .4em;
-}
-
-.shop__item .print {
-  aspect-ratio: 4 / 5;
-  border-radius: .5em;
-}
-
-.shop__item b {
-  font-size: .62em;
-  font-weight: 700;
-}
-
-.shop__hero {
-  flex: none;
-  height: 12.5em;
-  margin-inline: 1.1em;
-  border-radius: .9em;
-}
-
-.shop__detail {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: .55em;
-  padding: 1em 1.1em 1.5em;
-}
-
-.shop__name {
-  font-family: var(--font-display);
-  font-size: 1.1em;
-  font-weight: 800;
-  letter-spacing: -.02em;
-}
-
-.shop__price {
-  color: #812D8D;
-  font-size: .9em;
-  font-weight: 700;
-}
-
-.shop__swatches {
-  display: flex;
-  gap: .55em;
-  margin-top: .2em;
-}
-
-.shop__swatches .print {
-  width: 1.9em;
-  height: 1.9em;
-  border-radius: 50%;
-  box-shadow: 0 0 0 .14em #FFFFFF, 0 0 0 .26em #E2E8F0;
-}
-
-.shop__swatches .print:first-child {
-  box-shadow: 0 0 0 .14em #FFFFFF, 0 0 0 .26em #812D8D;
-}
-
-.shop__detail .site__btn {
-  margin-top: auto;
-}
-
-.shop__pay {
-  color: #64748B;
-  font-size: .55em;
-  text-align: center;
-}
-
-/* Wax prints, in the site's blues. The base .print rule and .print--rings
-   live in shared/styles/print-pattern.css (logo-design.html reuses them
-   too; see that file's header) — loaded via this page's manifest right
-   before this file. Only the variants unique to home's shop example stay
-   here. */
-.print--zigzag {
-  background:
-    linear-gradient(135deg, #812D8D 25%, transparent 25%) -.6em 0 / 1.2em 1.2em,
-    linear-gradient(225deg, #812D8D 25%, transparent 25%) -.6em 0 / 1.2em 1.2em,
-    linear-gradient(315deg, #812D8D 25%, transparent 25%) 0 0 / 1.2em 1.2em,
-    linear-gradient(45deg, #812D8D 25%, transparent 25%) 0 0 / 1.2em 1.2em,
-    #F4E8F6;
-}
-
-.print--diamonds {
-  background:
-    conic-gradient(from 45deg, #1E0F23 25%, #F4E8F6 0 50%, #1E0F23 0 75%, #F4E8F6 0) 0 0 / 1.5em 1.5em;
-}
-
-.print--dots {
-  background:
-    radial-gradient(circle, #F4E8F6 0 .16em, transparent .18em) 0 0 / .9em .9em,
-    radial-gradient(circle, #D596DE 0 .24em, transparent .26em) .45em .45em / .9em .9em,
-    #5D1F66;
+  object-fit: cover;
 }
 
 /* ----- Caption ----- */

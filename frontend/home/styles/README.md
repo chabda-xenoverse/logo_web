@@ -15,15 +15,19 @@ services card grid, packages, week timeline, final CTA, footer, header,
 
 - **`examples-showcase.css`** — the "What goes live under your name"
   showcase grid (`.showcase`, `.cases`, `.case`), its desktop 3-way tilt
-  angle overrides, and the 3 sample sites' own colours and hand-drawn
-  content (coffee cooperative, beauty salon, fabric shop). Confirmed unique
-  to this page (no other of the 8 original pages references `.showcase`,
-  `.cases`, `.case__cap`, `.site--coffee` or `.site--shop`).
+  angle overrides, the generic `.case__shot` rule that sizes each card's
+  real screenshot `<img>` into the shared `.browser__view`/`.phone__screen`
+  boxes, and the caption styling (`.case__cap` and its children). Confirmed
+  unique to this page (no other of the 8 original pages references
+  `.showcase`, `.cases` or `.case__cap`).
+  2026-12-03 — the 3 sample sites switched from hand-drawn fictional
+  mockups (coffee cooperative, beauty salon, fabric shop — their own
+  colours and drawn content used to live here too) to real screenshots of
+  3 real client sites; see the file's own header comment for the full
+  story.
   **Load order**: must come after `shared/styles/tilt-3d-stage.css` and
-  `shared/styles/specimen-shell.css` — `.site--coffee`/`.site--shop`
-  override custom properties declared on the shared base `.site` rule, and
-  CSS requires the override to appear later in the cascade to win (both
-  have equal specificity).
+  `shared/styles/specimen-shell.css` — `.browser__view`/`.phone__screen`
+  (the boxes `.case__shot` sizes into) are declared there.
 
 - **`week-photos.css`** — the two photos of Kampala shown beside the "What
   you can count on" sentence. The sentence itself is shared

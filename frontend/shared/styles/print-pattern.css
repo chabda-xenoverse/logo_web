@@ -1,8 +1,8 @@
 /* print-pattern.css — the base "wax print" swatch (.print) and its rings
    variant (.print--rings): a solid blue block, optionally patterned with
    concentric rings, used as a stand-in for fabric/print photos.
-   Shared: confirmed used by index.html (home's "Examples" showcase,
-   shop__item/shop__hero/shop__swatches fabric swatches, which use .print
+   Originally shared: used by index.html (home's "Examples" showcase,
+   shop__item/shop__hero/shop__swatches fabric swatches, which used .print
    and all 4 variants) AND logo-design.html (the hero specimen's
    .profile__cover avatar background, which uses only .print and
    .print--rings). Classified "home-only" in the original zone split
@@ -10,12 +10,16 @@
    ~2121-2150); verification against logo-design.html showed otherwise for
    these two rules.
 
-   Only the base .print rule and the .print--rings variant are here --
-   logo-design.html needs no other variant. .print--zigzag/--diamonds/
-   --dots and the .shop__item/.shop__swatches wrapper overrides stay
-   home-only, in home/styles/examples-showcase.css, which loads this file
-   first (see home/page.manifest.json) and no longer carries its own copy
-   of .print/.print--rings. */
+   2026-12-03 — home's "Examples" showcase no longer uses this file at all:
+   its fabric-shop mockup (shop__item/shop__hero/shop__swatches, and this
+   page's own .print--zigzag/--diamonds/--dots variants, formerly in
+   home/styles/examples-showcase.css) was replaced by a real screenshot of
+   a real client site (see that file's header for the full story). This
+   file is kept here, unchanged otherwise, purely for logo-design.html's
+   .profile__cover (print print--rings) — the only remaining reference to
+   .print/.print--rings anywhere in frontend/. If a future page needs this
+   file too, add its variant(s) the same way logo-design.html's was added,
+   rather than reintroducing a home-only copy. */
 
 /* Wax prints, in the site's blues */
 .print {

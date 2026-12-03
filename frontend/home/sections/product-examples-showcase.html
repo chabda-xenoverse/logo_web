@@ -1,16 +1,33 @@
 <!--
   product-examples-showcase.html — "What goes live under your name": three
-  hand-drawn sample sites (coffee cooperative, beauty salon, fabric shop),
+  REAL client sites (coffee cooperative, eco-lodge/resort, fashion shop),
   each on a tilting 3D "stage" with a browser window and a phone in front.
   Needs, in this order: shared/styles/tilt-3d-stage.css (stage/rig engine),
-  shared/styles/specimen-shell.css (browser/phone/site chrome),
+  shared/styles/specimen-shell.css (browser/phone/site chrome, still used
+  for .browser/.phone/.browser__view/.phone__screen — the drawn ".site"
+  inner content is gone, see below),
   home/styles/examples-showcase.css (this page's own layout, colours and
-  drawings). Needs shared/scripts/tilt-3d.js for the tilt/parallax behaviour
-  (reads/writes the data-tilt elements below).
--->
+  the real-photo sizing rule). Needs shared/scripts/tilt-3d.js for the
+  tilt/parallax behaviour (reads/writes the data-tilt elements below).
+
+  2026-12-03 — replaced all 3 hand-drawn fictional mockups (coffee
+  cooperative "Elgon Ridge", beauty salon "Joy's", fabric shop "Nakato
+  Prints" — all CSS/SVG, zero photos) with real screenshots of 3 real
+  client websites, per the project owner's explicit decision after
+  reviewing the live screenshots: none is a perfect thematic match, but all
+  are real, live businesses and the screenshots are honest about what each
+  one actually is. See home/styles/examples-showcase.css's header for the
+  full per-card reasoning (why each substitute was picked) and for the
+  dead "drawn site" CSS this removal left behind. Each `.browser__view`/
+  `.phone__screen` now holds one real `<img>` (same file reused for both
+  the desktop and phone view) instead of the old `.site`/`.site--xxx` fake
+  nav+hero+cards markup; `alt=""` throughout since the figcaption already
+  describes the business (same pattern as website-design.html's hero
+  specimen photo, see that page's own header comment). -->
     <!-- ============ Examples ============
-         Three sample sites, drawn in HTML/CSS (no screenshots), one per package.
-         The drawings are hidden from assistive tech: each caption says what the site does. -->
+         Three sample sites, real screenshots, one per package. The browser/
+         phone chrome is still decorative/hidden from assistive tech: each
+         caption says what the site does. -->
     <section class="section showcase" id="examples" aria-labelledby="examples-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
@@ -28,48 +45,17 @@
                   <div class="browser">
                     <div class="browser__bar">
                       <span class="browser__dots"><i></i><i></i><i></i></span>
-                      <span class="browser__url"><svg class="icon"><use href="#i-lock"/></svg><span>elgonridgecoffee<span class="browser__tld">.co.ug</span></span></span>
+                      <span class="browser__url"><svg class="icon"><use href="#i-lock"/></svg><span>rwandarocoffee<span class="browser__tld">.com</span></span></span>
                     </div>
-                    <div class="browser__view site site--coffee">
-                      <div class="site__nav">
-                        <span class="site__logo"><i class="site__bean"></i>Elgon Ridge</span>
-                        <span class="site__links"><i></i><i></i><i></i></span>
-                        <span class="site__btn site__btn--ghost">Contact</span>
-                      </div>
-                      <div class="coffee__hero">
-                        <svg class="coffee__hills" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice"><use href="#art-elgon"/></svg>
-                        <div class="coffee__copy">
-                          <span class="site__title">Arabica from the slopes of Mount Elgon.</span>
-                          <i class="site__line" style="--w:72%"></i>
-                          <span class="site__btn">Talk to the co-op</span>
-                        </div>
-                      </div>
-                      <div class="site__cols">
-                        <span class="site__card"><i class="site__line" style="--w:62%"></i><i class="site__line site__line--soft"></i><i class="site__line site__line--soft" style="--w:78%"></i></span>
-                        <span class="site__card"><i class="site__line" style="--w:48%"></i><i class="site__line site__line--soft"></i><i class="site__line site__line--soft" style="--w:66%"></i></span>
-                        <span class="site__card"><i class="site__line" style="--w:56%"></i><i class="site__line site__line--soft"></i><i class="site__line site__line--soft" style="--w:84%"></i></span>
-                      </div>
+                    <div class="browser__view case__shot">
+                      <img src="assets/img/examples/rwandaro-coffee.jpg" alt="" loading="lazy">
                     </div>
                   </div>
 
                   <div class="phone">
                     <div class="phone__frame">
-                      <div class="phone__screen site site--coffee">
-                        <div class="site__nav">
-                          <span class="site__logo"><i class="site__bean"></i>Elgon Ridge</span>
-                          <i class="site__burger"></i>
-                        </div>
-                        <div class="coffee__hero">
-                          <svg class="coffee__hills" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice"><use href="#art-elgon"/></svg>
-                          <div class="coffee__copy">
-                            <span class="site__title">Arabica from Mount Elgon.</span>
-                            <span class="site__btn">Talk to the co-op</span>
-                          </div>
-                        </div>
-                        <div class="site__cols">
-                          <span class="site__card"><i class="site__line" style="--w:58%"></i><i class="site__line site__line--soft"></i><i class="site__line site__line--soft" style="--w:74%"></i></span>
-                          <span class="site__card"><i class="site__line" style="--w:44%"></i><i class="site__line site__line--soft"></i><i class="site__line site__line--soft" style="--w:68%"></i></span>
-                        </div>
+                      <div class="phone__screen case__shot">
+                        <img src="assets/img/examples/rwandaro-coffee.jpg" alt="" loading="lazy">
                       </div>
                     </div>
                   </div>
@@ -77,15 +63,15 @@
               </div>
 
               <figcaption class="case__cap">
-                <p class="case__kind">Coffee cooperative, Kapchorwa</p>
-                <h3 class="case__domain"><span class="sr-only">Sample site: </span>elgonridgecoffee<span class="case__tld">.co.ug</span></h3>
-                <p class="case__desc">A first website: the farms, the harvest and an easy way for buyers to get in touch.</p>
+                <p class="case__kind">Coffee cooperative, Rubirizi District</p>
+                <h3 class="case__domain"><span class="sr-only">Sample site: </span>rwandarocoffee<span class="case__tld">.com</span></h3>
+                <p class="case__desc">A cooperative of smallholder farmers shows off its organic coffee and gives export buyers an easy way to get in touch.</p>
                 <p class="tag case__plan">Startup package</p>
               </figcaption>
             </figure>
           </li>
 
-          <!-- SME: beauty salon -->
+          <!-- SME: eco-lodge/resort (closest available substitute for the salon slot; see this file's and examples-showcase.css's header comments) -->
           <li class="cases__item" data-reveal style="--d:1">
             <figure class="case">
               <div class="case__stage" aria-hidden="true" data-tilt>
@@ -93,50 +79,17 @@
                   <div class="browser">
                     <div class="browser__bar">
                       <span class="browser__dots"><i></i><i></i><i></i></span>
-                      <span class="browser__url"><svg class="icon"><use href="#i-lock"/></svg><span>joysbeautysalon<span class="browser__tld">.co.ug</span></span></span>
+                      <span class="browser__url"><svg class="icon"><use href="#i-lock"/></svg><span>fusionecoresort<span class="browser__tld">.com</span></span></span>
                     </div>
-                    <div class="browser__view site site--salon">
-                      <div class="site__nav">
-                        <span class="site__logo">Joy’s<i class="site__pip"></i></span>
-                        <span class="site__links"><i></i><i></i><i></i></span>
-                        <span class="site__btn">Book now</span>
-                      </div>
-                      <div class="salon__hero">
-                        <div class="salon__copy">
-                          <i class="site__line site__line--accent" style="--w:34%"></i>
-                          <span class="site__title">Braids, nails and spa days in Ntinda.</span>
-                          <i class="site__line"></i>
-                          <i class="site__line" style="--w:76%"></i>
-                          <span class="site__actions"><span class="site__btn">Book a visit</span><span class="site__btn site__btn--ghost">Call us</span></span>
-                        </div>
-                        <div class="salon__visual">
-                          <div class="salon__arch">
-                            <i class="salon__bun"></i><i class="salon__hair"></i><i class="salon__neck"></i><i class="salon__body"></i><i class="salon__face"></i>
-                          </div>
-                          <span class="salon__open">Open until 8 pm</span>
-                        </div>
-                      </div>
-                      <div class="salon__prices">
-                        <span class="salon__price">Box braids<i></i>UGX 60,000</span>
-                        <span class="salon__price">Manicure<i></i>UGX 25,000</span>
-                      </div>
+                    <div class="browser__view case__shot">
+                      <img src="assets/img/examples/fusion-eco-resort.jpg" alt="" loading="lazy">
                     </div>
                   </div>
 
                   <div class="phone">
                     <div class="phone__frame">
-                      <div class="phone__screen site site--salon">
-                        <div class="site__nav">
-                          <span class="site__logo">Joy’s<i class="site__pip"></i></span>
-                          <i class="site__burger"></i>
-                        </div>
-                        <div class="book">
-                          <span class="book__title">Pick a time</span>
-                          <span class="book__service"><i class="site__line" style="--w:70%"></i><i class="site__line" style="--w:46%"></i></span>
-                          <span class="book__days"><span>Fri<b>13</b></span><span class="is-on">Sat<b>14</b></span><span>Sun<b>15</b></span></span>
-                          <span class="book__times"><span>09:00</span><span class="is-on">10:30</span><span>12:00</span><span>14:00</span><span>15:30</span><span>17:00</span></span>
-                          <span class="site__btn site__btn--block">Book Sat, 10:30</span>
-                        </div>
+                      <div class="phone__screen case__shot">
+                        <img src="assets/img/examples/fusion-eco-resort.jpg" alt="" loading="lazy">
                       </div>
                     </div>
                   </div>
@@ -144,15 +97,15 @@
               </div>
 
               <figcaption class="case__cap">
-                <p class="case__kind">Beauty salon, Ntinda</p>
-                <h3 class="case__domain"><span class="sr-only">Sample site: </span>joysbeautysalon<span class="case__tld">.co.ug</span></h3>
-                <p class="case__desc">Clients find the salon online, check the prices and book a time from their phone.</p>
+                <p class="case__kind">Eco-lodge and resort, Munyonyo</p>
+                <h3 class="case__domain"><span class="sr-only">Sample site: </span>fusionecoresort<span class="case__tld">.com</span></h3>
+                <p class="case__desc">Guests browse the rooms, gardens and restaurant, then book a stay or an event space from their phone.</p>
                 <p class="tag case__plan">SME package</p>
               </figcaption>
             </figure>
           </li>
 
-          <!-- Online Shop: fabric shop -->
+          <!-- Online Shop: fashion e-commerce shop (substitute for the fabric-shop slot; see this file's and examples-showcase.css's header comments) -->
           <li class="cases__item" data-reveal style="--d:2">
             <figure class="case">
               <div class="case__stage" aria-hidden="true" data-tilt>
@@ -160,41 +113,17 @@
                   <div class="browser">
                     <div class="browser__bar">
                       <span class="browser__dots"><i></i><i></i><i></i></span>
-                      <span class="browser__url"><svg class="icon"><use href="#i-lock"/></svg><span>nakatoprints<span class="browser__tld">.co.ug</span></span></span>
+                      <span class="browser__url"><svg class="icon"><use href="#i-lock"/></svg><span>dydensboss<span class="browser__tld">.com</span></span></span>
                     </div>
-                    <div class="browser__view site site--shop">
-                      <div class="site__nav">
-                        <span class="site__logo">Nakato Prints</span>
-                        <span class="shop__search"><svg class="icon"><use href="#i-search"/></svg><i></i></span>
-                        <span class="shop__cart"><svg class="icon"><use href="#i-bag"/></svg><b>2</b></span>
-                      </div>
-                      <div class="shop__head"><span>New this week</span><span>See all</span></div>
-                      <div class="shop__chips"><span class="is-on">Kitenge</span><span>Gomesi</span><span>Bags</span><span>Kids</span></div>
-                      <div class="shop__grid">
-                        <span class="shop__item"><i class="print print--rings"></i><i class="site__line" style="--w:74%"></i><b>UGX 85,000</b></span>
-                        <span class="shop__item"><i class="print print--zigzag"></i><i class="site__line" style="--w:60%"></i><b>UGX 60,000</b></span>
-                        <span class="shop__item"><i class="print print--diamonds"></i><i class="site__line" style="--w:80%"></i><b>UGX 95,000</b></span>
-                        <span class="shop__item"><i class="print print--dots"></i><i class="site__line" style="--w:54%"></i><b>UGX 45,000</b></span>
-                      </div>
+                    <div class="browser__view case__shot">
+                      <img src="assets/img/examples/dydens-boss.jpg" alt="" loading="lazy">
                     </div>
                   </div>
 
                   <div class="phone">
                     <div class="phone__frame">
-                      <div class="phone__screen site site--shop">
-                        <div class="site__nav">
-                          <i class="site__back"></i>
-                          <span class="site__logo">Nakato Prints</span>
-                          <span class="shop__cart"><svg class="icon"><use href="#i-bag"/></svg><b>2</b></span>
-                        </div>
-                        <i class="print print--rings shop__hero"></i>
-                        <div class="shop__detail">
-                          <span class="shop__name">Kitenge, 6 yards</span>
-                          <span class="shop__price">UGX 85,000</span>
-                          <span class="shop__swatches"><i class="print print--rings"></i><i class="print print--diamonds"></i><i class="print print--dots"></i></span>
-                          <span class="site__btn site__btn--block">Add to cart</span>
-                          <span class="shop__pay">Pay with Mobile Money or card</span>
-                        </div>
+                      <div class="phone__screen case__shot">
+                        <img src="assets/img/examples/dydens-boss.jpg" alt="" loading="lazy">
                       </div>
                     </div>
                   </div>
@@ -202,9 +131,9 @@
               </div>
 
               <figcaption class="case__cap">
-                <p class="case__kind">Fabric shop, Kampala</p>
-                <h3 class="case__domain"><span class="sr-only">Sample site: </span>nakatoprints<span class="case__tld">.co.ug</span></h3>
-                <p class="case__desc">Customers browse kitenge and gomesi, fill a cart and pay online.</p>
+                <p class="case__kind">Fashion e-commerce shop</p>
+                <h3 class="case__domain"><span class="sr-only">Sample site: </span>dydensboss<span class="case__tld">.com</span></h3>
+                <p class="case__desc">Shoppers browse women’s, men’s and kids’ collections, fill a cart and check out online.</p>
                 <p class="tag case__plan">Online Shop package</p>
               </figcaption>
             </figure>
